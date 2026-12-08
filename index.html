@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ron Young</title>
+<meta name="description" content="Ron Young of Louisville, Kentucky: a long table, a good song and a window seat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #E9EEF0;      /* overcast sky: page background */
+    --chalk: #F8FAFA;    /* lighter surface */
+    --slate: #1B2A38;    /* storm slate: ink and dark bands */
+    --shingle: #55636E;  /* secondary text */
+    --rule: #C5D0D6;     /* hairlines on light */
+    --hivis: #F5B21A;    /* amber: the one accent */
+
+    --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    --text: "Literata", Georgia, "Times New Roman", serif;
+
+    --gutter: clamp(20px, 5vw, 56px);
+    --measure: 62ch;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--sky);
+    color: var(--slate);
+    font-family: var(--text);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+    margin: 0;
+  }
+
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+
+  p { margin: 0 0 1.1em; max-width: var(--measure); }
+  p:last-child { margin-bottom: 0; }
+
+  a { color: inherit; text-decoration-color: var(--hivis); text-decoration-thickness: 0.14em; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 0.24em; }
+
+  :focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: var(--hivis); }
+
+  /* Header */
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.6rem;
+  }
+  .masthead .name {
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .masthead nav { display: flex; gap: clamp(1rem, 3vw, 2.2rem); }
+  .masthead nav a {
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .masthead nav a:hover { text-decoration: underline; text-decoration-color: var(--hivis); text-decoration-thickness: 0.18em; }
+
+  /* Photos: each slot shows a marked placeholder until its file exists */
+  .photo { margin: 0; }
+  .photo img,
+  .photo .slot {
+    display: block;
+    width: 100%;
+    border-radius: 3px;
+  }
+  .photo img { object-fit: cover; }
+  .photo .slot {
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    text-align: center;
+    background: var(--chalk);
+    border: 1px dashed var(--shingle);
+    color: var(--shingle);
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .photo figcaption {
+    margin-top: 0.7rem;
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--shingle);
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: end;
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.6vw, 4.9rem);
+    font-weight: 850;
+    max-width: 14ch;
+  }
+  .hero .lede {
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+    max-width: 46ch;
+  }
+  .hero .photo img, .hero .photo .slot { aspect-ratio: 4 / 5; }
+  .hero .photo img { object-position: 50% 35%; }
+  .strip .photo:first-child img { object-position: 50% 15%; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 2rem; }
+
+  .button {
+    display: inline-block;
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 0.85em 1.4em;
+    border-radius: 3px;
+    background: var(--slate);
+    color: var(--chalk);
+  }
+  .button:hover { background: #24384B; }
+  .on-dark .button { background: var(--hivis); color: var(--slate); }
+  .on-dark .button:hover { background: #FFC43D; }
+  .textlink { font-family: var(--display); font-stretch: 100%; font-weight: 600; font-size: 1rem; }
+
+  /* Sections */
+  .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid var(--rule); }
+  .section > .wrap > h2 { margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+
+  /* About */
+  .about-copy .opening {
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    line-height: 1.42;
+    max-width: 36ch;
+    margin-bottom: 1.2em;
+  }
+
+  /* Places */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.8rem, 2vw, 1.5rem);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .strip .photo img, .strip .photo .slot { aspect-ratio: 1 / 1; }
+
+  .rows { margin: 0; }
+  .rows div {
+    display: grid;
+    grid-template-columns: minmax(12rem, 22rem) 1fr;
+    gap: 0.4rem 2rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+  .rows div:last-child { border-bottom: 1px solid var(--rule); }
+  .rows dt { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.25; }
+  .rows dd { margin: 0; max-width: 52ch; }
+
+  /* Work */
+  .work-intro { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+  .field {
+    background: var(--slate);
+    color: var(--sky);
+    padding-block: clamp(2rem, 4vw, 3.2rem) clamp(1.6rem, 3vw, 2.4rem);
+  }
+  .field canvas { display: block; width: 100%; }
+  .field-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    margin-top: clamp(1.4rem, 2.5vw, 2rem);
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin: 0; padding: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: 0.6rem; }
+  .legend svg { flex: none; }
+  .tally { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .replay {
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: none;
+    border: 1px solid rgba(233, 238, 240, 0.45);
+    border-radius: 3px;
+    padding: 0.45em 0.9em;
+    cursor: pointer;
+  }
+  .replay:hover { border-color: var(--hivis); }
+
+  .work-history { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 8vw, 6.5rem); }
+  .roles { list-style: none; margin: 0; padding: 0; }
+  .roles li {
+    display: grid;
+    grid-template-columns: minmax(9rem, 14rem) 1fr;
+    gap: 0.2rem 2rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .roles li:last-child { border-bottom: 1px solid var(--rule); }
+  .roles time {
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--shingle);
+    padding-top: 0.2rem;
+  }
+  .roles h3 { font-size: clamp(1.05rem, 1.5vw, 1.2rem); font-stretch: 112%; font-weight: 700; line-height: 1.25; }
+  .roles .org { margin-top: 0.15rem; color: var(--shingle); font-size: 1rem; }
+  .work-history .more { margin-top: 1.8rem; }
+
+  /* Contact */
+  .contact { background: var(--slate); color: var(--sky); padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .contact h2 { font-size: clamp(2rem, 5vw, 4rem); }
+  .contact p { margin-top: 1.4rem; max-width: 44ch; }
+  .footline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(233, 238, 240, 0.22);
+    font-family: var(--display);
+    font-stretch: 100%;
+    font-size: 0.9rem;
+    color: #B4C0C8;
+  }
+
+  @media (max-width: 760px) {
+    body { font-size: 1.0625rem; }
+    .masthead nav a:not(.keep) { display: none; }
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .hero .photo { max-width: 300px; }
+    .strip { grid-template-columns: 1fr 1fr; }
+    .strip .photo:last-child { display: none; }
+    .rows div, .roles li { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .replay { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap masthead">
+  <a class="name" href="#top">Ron Young</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#places">Places</a>
+    <a href="#work">Work</a>
+    <a class="keep" href="#hello">Say hello</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="wrap hero">
+    <div>
+      <h1>I like a long table, a good song and a window seat.</h1>
+      <p class="lede">I'm Ron Young. Born and raised in Louisville, Kentucky, and still here, when I'm not somewhere else having dinner with friends. By day I'm Vice President of Seeker Operations at Seek Now.</p>
+      <div class="actions">
+        <a class="button" href="https://www.linkedin.com/in/ron-young-seeknow/">Connect on LinkedIn</a>
+        <a class="textlink" href="https://www.facebook.com/ron.young.754">Find me on Facebook</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="images/portrait.jpg" alt="Ron Young sitting on a glass floor high above a city" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
+      <div class="slot" hidden>Portrait goes here. Save a photo as images/portrait.jpg and it will appear.</div>
+    </figure>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-copy">
+      <h2>About me</h2>
+      <p class="opening">Louisville is home. I grew up here, went to Iroquois High School and studied history at the University of Louisville.</p>
+      <p>Friends will tell you I'm easygoing. Give me good company, something worth eating and a microphone, and I'm set. You'll usually find me in a hat.</p>
+      <p>I travel as often as I can, and I'd rather sit at one table for three hours than see five sights in a day.</p>
+    </div>
+  </section>
+
+  <section class="section" id="places">
+    <div class="wrap">
+      <h2>Places I keep talking about</h2>
+
+      <div class="strip">
+        <figure class="photo">
+          <img src="images/travel-1.jpg" alt="Ron singing karaoke in Stockholm" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
+          <div class="slot" hidden>images/travel-1.jpg</div>
+          <figcaption>Karaoke at the ABBA museum, Stockholm</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/travel-2.jpg" alt="A wooden torii gate under tall trees" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
+          <div class="slot" hidden>images/travel-2.jpg</div>
+          <figcaption>A torii gate in Japan</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/travel-3.jpg" alt="A city skyline across the water at night, its lights reflected in the harbour" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
+          <div class="slot" hidden>images/travel-3.jpg</div>
+          <figcaption>Harbour lights after dark</figcaption>
+        </figure>
+      </div>
+
+      <dl class="rows">
+        <div>
+          <dt>Stockholm</dt>
+          <dd>Karaoke at the ABBA museum. I regret nothing.</dd>
+        </div>
+        <div>
+          <dt>Naso, Sicily</dt>
+          <dd>A long lunch around the table, with the hills behind us.</dd>
+        </div>
+        <div>
+          <dt>Japan</dt>
+          <dd>Torii gates, neon side streets and bars with more whisky than wall.</dd>
+        </div>
+        <div>
+          <dt>The ice</dt>
+          <dd>A glacier, reached by helicopter.</dd>
+        </div>
+        <div>
+          <dt>The desert</dt>
+          <dd>Sunset on the dunes.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="work" style="padding-bottom: 0;">
+    <div class="wrap work-intro">
+      <h2>The day job</h2>
+      <p>I've spent more than 25 years in the insurance and property services industries, building and scaling operations that deliver speed, accuracy, and quality. Along the way I led the growth of a nationwide inspection workforce from 30 professionals to more than 1,000.</p>
+      <p>Today I lead Seeker Operations at Seek Now, whose inspectors get to the roof after the storm has been through.</p>
+    </div>
+
+    <div class="field on-dark" role="group" aria-label="Growth of the inspector network">
+      <div class="wrap">
+        <canvas id="field" role="img" aria-label="A grid of 1,000 small roof marks. Thirty are amber, for the inspectors the network started with. The rest fill in from west to east, for the more than 1,000 inspectors in the network today."></canvas>
+        <div class="field-caption">
+          <ul class="legend">
+            <li>
+              <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M2 12 11 3l9 9" fill="none" stroke="#F5B21A" stroke-width="3"/></svg>
+              Where it started: 30 inspectors
+            </li>
+            <li>
+              <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M2 12 11 3l9 9" fill="none" stroke="#DCE4E8" stroke-width="3"/></svg>
+              In the field today: <span class="tally" id="tally">1,000+</span>
+            </li>
+          </ul>
+          <button class="replay" id="replay" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap work-history">
+      <ol class="roles">
+        <li>
+          <time>2024 to now</time>
+          <div>
+            <h3>Vice President of Seeker Operations</h3>
+            <p class="org">Seek Now</p>
+          </div>
+        </li>
+        <li>
+          <time>2021 to 2024</time>
+          <div>
+            <h3>Chief Operating Officer</h3>
+            <p class="org">RoofMarketplace</p>
+          </div>
+        </li>
+        <li>
+          <time>2014 to 2021</time>
+          <div>
+            <h3>Director of Contractor Development and Quality Control</h3>
+            <p class="org">Seek Now</p>
+          </div>
+        </li>
+      </ol>
+      <p class="more"><a class="textlink" href="https://www.linkedin.com/in/ron-young-seeknow/">The full work history is on LinkedIn</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact on-dark" id="hello">
+  <div class="wrap">
+    <h2>Say hello.</h2>
+    <p>Old friend, new friend or somebody with a restaurant I need to know about: I'd like to hear from you.</p>
+    <div class="actions">
+      <a class="button" href="https://www.facebook.com/ron.young.754">Find me on Facebook</a>
+      <a class="textlink" href="https://www.linkedin.com/in/ron-young-seeknow/">Or on LinkedIn</a>
+    </div>
+    <div class="footline">
+      <span>Ron Young, Louisville, Kentucky</span>
+      <span>&copy; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TOTAL = 1000, START = 30, DURATION = 3400, FADE = 260;
+  var canvas = document.getElementById('field');
+  var tally = document.getElementById('tally');
+  var replay = document.getElementById('replay');
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Seeded random so the pattern is the same on every visit.
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rand = rng(1991);
+  var jitter = [], original = [];
+  for (var i = 0; i < TOTAL; i++) { jitter.push(rand()); original.push(false); }
+  var picked = 0;
+  while (picked < START) {
+    var k = Math.floor(rand() * TOTAL);
+    if (!original[k]) { original[k] = true; picked++; }
+  }
+
+  var cols, rows, cw, ch, startAt = null, raf = null, played = false;
+
+  function layout() {
+    var w = canvas.clientWidth;
+    var dpr = window.devicePixelRatio || 1;
+    cols = w >= 900 ? 50 : w >= 560 ? 40 : 25;
+    rows = Math.ceil(TOTAL / cols);
+    cw = w / cols;
+    ch = cw * 0.8;
+    var h = rows * ch;
+    canvas.style.height = h + 'px';
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // When each mark joins: a front moving west to east, a little ragged.
+  function joinTime(i) {
+    var c = i % cols, r = Math.floor(i / cols);
+    return ((c / cols) * 0.72 + (r / rows) * 0.1 + jitter[i] * 0.18) * DURATION;
+  }
+
+  function draw(elapsed) {
+    var w = canvas.clientWidth, h = rows * ch, on = START;
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineJoin = 'miter';
+    ctx.lineCap = 'butt';
+    for (var i = 0; i < TOTAL; i++) {
+      var x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+      var a = 1;
+      if (original[i]) {
+        ctx.strokeStyle = '#F5B21A';
+        ctx.lineWidth = Math.max(1.6, cw * 0.14);
+      } else {
+        a = Math.min(1, Math.max(0, (elapsed - joinTime(i)) / FADE));
+        if (a > 0) on++;
+        ctx.strokeStyle = 'rgba(220, 228, 232, ' + (0.13 + a * 0.87) + ')';
+        ctx.lineWidth = Math.max(1.3, cw * 0.11);
+      }
+      ctx.beginPath();
+      ctx.moveTo(x + cw * 0.2, y + ch * 0.74);
+      ctx.lineTo(x + cw * 0.5, y + ch * 0.3);
+      ctx.lineTo(x + cw * 0.8, y + ch * 0.74);
+      ctx.stroke();
+    }
+    tally.textContent = on >= TOTAL ? '1,000+' : on.toLocaleString('en-US');
+  }
+
+  function frame(now) {
+    if (startAt === null) startAt = now;
+    var elapsed = now - startAt;
+    draw(elapsed);
+    if (elapsed < DURATION + FADE) raf = requestAnimationFrame(frame);
+    else raf = null;
+  }
+
+  function play() {
+    played = true;
+    if (raf) cancelAnimationFrame(raf);
+    if (reduce) { draw(Infinity); return; }
+    startAt = null;
+    draw(0);
+    raf = requestAnimationFrame(frame);
+  }
+
+  layout();
+  if (reduce || !('IntersectionObserver' in window)) {
+    played = true;
+    draw(Infinity);
+  } else {
+    // Run once, when the field scrolls into view.
+    draw(0);
+    var seen = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { seen.disconnect(); play(); }
+    }, { threshold: 0.35 });
+    seen.observe(canvas);
+  }
+
+  replay.addEventListener('click', play);
+  window.addEventListener('resize', function () {
+    layout();
+    if (!raf) draw(played ? Infinity : 0);
+  });
+})();
+</script>
+</body>
+</html>
